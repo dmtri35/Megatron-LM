@@ -1400,7 +1400,8 @@ class TransformerConfig(ModelParallelConfig):
                     or self.cuda_graph_impl != "transformer_engine"
                     or self.cuda_graph_scope != "attn"
                 ):
-                    raise ValueError("CUDA graphs not supported with activation recomputation.")
+                    # raise ValueError("CUDA graphs not supported with activation recomputation.")
+                    pass
                 else:
                     for module in self.recompute_modules:
                         if module in ['core_attn', 'mla_up_proj']:

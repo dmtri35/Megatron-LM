@@ -649,6 +649,7 @@ def forward_backward_no_pipelining(
         hasattr(config, 'cuda_graph_impl')
         and config.cuda_graph_impl == "local"
         and config.cuda_graph_scope != "full_iteration"
+        and not forward_only
     ):
         create_cudagraphs()
 
@@ -1913,6 +1914,7 @@ def forward_backward_pipelining_with_interleaving(
         hasattr(config, 'cuda_graph_impl')
         and config.cuda_graph_impl == "local"
         and config.cuda_graph_scope != "full_iteration"
+        and not forward_only
     ):
         create_cudagraphs()
     nvtx_range_pop(suffix="misc")
@@ -2297,6 +2299,7 @@ def forward_backward_pipelining_without_interleaving(
         hasattr(config, 'cuda_graph_impl')
         and config.cuda_graph_impl == "local"
         and config.cuda_graph_scope != "full_iteration"
+        and not forward_only
     ):
         create_cudagraphs()
 
